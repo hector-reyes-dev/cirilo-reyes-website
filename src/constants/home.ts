@@ -49,9 +49,9 @@ export const hours = {
 };
 
 export const pageSeo = {
-  title: 'C.P. y P. en D. Cirilo Reyes Cruz | Servicios contables, auditoría, fiscales y jurídicos',
+  title: 'Cirilo Reyes Cruz | Contable, auditoría, fiscal y jurídico',
   description:
-    'Despacho profesional en Tlalnepantla de Baz para servicios contables, auditoría, fiscales y jurídicos. Asesoría integral para personas físicas, morales, emprendedores y empresas.'
+    'Despacho contable, auditoría, fiscal y jurídico en Tlalnepantla de Baz. Asesoría para personas físicas, morales y empresas.'
 };
 
 export const brand = {

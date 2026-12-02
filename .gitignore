@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # documentos internos del proyecto (el repo es público)
 docs/
+
+# evidencia de verificación local
+.artifacts/

@@ -13,6 +13,7 @@ export const jsonLd = {
       '@id': BUSINESS_ID,
       name: brand.name,
       url: SITE,
+      image: `${SITE}og-image.png`,
       telephone: whatsappPhone,
       email,
       description: pageSeo.description,

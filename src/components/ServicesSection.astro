@@ -1,6 +1,7 @@
 ---
 import SectionHeader from '@components/SectionHeader.astro';
 import { servicePages, services } from '@constants/home';
+import { guides } from '@constants/guides';
 ---
 
 <section id="servicios" class="section-block section-block--tinted">
@@ -31,6 +32,12 @@ import { servicePages, services } from '@constants/home';
         </article>
       ))}
     </div>
+
+    <p class="services-guides">
+      ¿Prefieres leer primero? Tenemos {guides.length} guías en lenguaje claro sobre requerimientos del SAT, nómina,
+      dictamen IMSS e INFONAVIT y constitución de empresas.
+      <a href="/guias/">Ver las guías<span aria-hidden="true"> →</span></a>
+    </p>
   </div>
 </section>
 

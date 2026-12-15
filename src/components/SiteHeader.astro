@@ -7,10 +7,15 @@ interface Props {
   base?: string;
   /** Marca «Servicios» como sección actual en subpáginas. */
   subpage?: boolean;
+  /** Enlace de navegación a marcar como página actual (por ejemplo '/guias/'). */
+  active?: string;
 }
 
-const { base = '', subpage = false } = Astro.props as Props;
-const current = (href: string) => (subpage && href === '#servicios' ? 'true' : undefined);
+const { base = '', subpage = false, active } = Astro.props as Props;
+const activeHref = active ?? (subpage ? '#servicios' : undefined);
+const current = (href: string) => (href === activeHref ? 'true' : undefined);
+// Las rutas absolutas ('/guias/') no llevan el prefijo de la home; las anclas sí.
+const hrefFor = (href: string) => (href.startsWith('/') ? href : `${base}${href}`);
 ---
 
 <header class="site-header">
@@ -22,7 +27,7 @@ const current = (href: string) => (subpage && href === '#servicios' ? 'true' : u
 
     <nav class="site-nav" aria-label="Navegacion principal">
       {navLinks.map((link) => (
-        <a href={`${base}${link.href}`} aria-current={current(link.href)}>{link.label}</a>
+        <a href={hrefFor(link.href)} aria-current={current(link.href)}>{link.label}</a>
       ))}
     </nav>
 
@@ -41,7 +46,7 @@ const current = (href: string) => (subpage && href === '#servicios' ? 'true' : u
       </summary>
       <div class="mobile-menu__panel">
         {navLinks.map((link) => (
-          <a href={`${base}${link.href}`} aria-current={current(link.href)}>{link.label}</a>
+          <a href={hrefFor(link.href)} aria-current={current(link.href)}>{link.label}</a>
         ))}
         <a class="button" href={`${base}${hero.primaryCta.href}`}>Consulta gratis</a>
       </div>

@@ -2,6 +2,7 @@
 import SiteHeader from '@components/SiteHeader.astro';
 import SiteFooter from '@components/SiteFooter.astro';
 import { about, contact, hours, servicePages, services, whatsappLink, whatsappPhone } from '@constants/home';
+import { guideForService, guideUrl } from '@constants/guides';
 import type { ServicePage } from '@constants/home';
 
 interface Props {
@@ -14,6 +15,18 @@ const audience = about.paragraphs[1];
 const location = contact.items.find((item) => item.label === 'Ubicación');
 const telHref = `tel:${whatsappPhone.replace(/\s/g, '')}`;
 const others = servicePages.filter((candidate) => candidate.slug !== page.slug);
+const guide = guideForService(page.slug);
+// Numeración de secciones en orden de aparición; las opcionales (FAQ, guía) no dejan huecos.
+let counter = 0;
+const nextNum = () => String(++counter).padStart(2, '0');
+const numIncludes = nextNum();
+const numAudience = nextNum();
+const numFaq = page.faq.length > 0 ? nextNum() : '';
+const numGuide = guide ? nextNum() : '';
+const numContact = nextNum();
+const numOthers = nextNum();
+// Tinte alterno por número de sección: pares con fondo, impares sin él.
+const tint = (num: string) => (Number(num) % 2 === 0 ? ' service-block--tinted' : '');
 ---
 
 <SiteHeader base="/" subpage />
@@ -38,26 +51,26 @@ const others = servicePages.filter((candidate) => candidate.slug !== page.slug);
     </section>
   </div>
 
-  <section class="service-block" aria-labelledby="que-incluye">
+  <section class={`service-block${tint(numIncludes)}`} aria-labelledby="que-incluye">
     <div class="content-wrapper service-block__grid">
-      <h2 id="que-incluye"><span class="service-block__num" aria-hidden="true">01</span>Qué incluye</h2>
+      <h2 id="que-incluye"><span class="service-block__num" aria-hidden="true">{numIncludes}</span>Qué incluye</h2>
       <ul class="service-list">
         {service?.points.map((point) => <li><span class="service-list__check" aria-hidden="true"></span>{point}</li>)}
       </ul>
     </div>
   </section>
 
-  <section class="service-block service-block--tinted" aria-labelledby="para-quien">
+  <section class={`service-block${tint(numAudience)}`} aria-labelledby="para-quien">
     <div class="content-wrapper service-block__grid">
-      <h2 id="para-quien"><span class="service-block__num" aria-hidden="true">02</span>Para quién</h2>
+      <h2 id="para-quien"><span class="service-block__num" aria-hidden="true">{numAudience}</span>Para quién</h2>
       <p class="service-audience">{audience}</p>
     </div>
   </section>
 
   {page.faq.length > 0 && (
-    <section class="service-block" aria-labelledby="preguntas">
+    <section class={`service-block${tint(numFaq)}`} aria-labelledby="preguntas">
       <div class="content-wrapper service-block__grid">
-        <h2 id="preguntas"><span class="service-block__num" aria-hidden="true">03</span>Preguntas frecuentes</h2>
+        <h2 id="preguntas"><span class="service-block__num" aria-hidden="true">{numFaq}</span>Preguntas frecuentes</h2>
         <div class="faq">
           {page.faq.map((item, index) => (
             <details class="faq__item" open={index === 0}>
@@ -73,10 +86,27 @@ const others = servicePages.filter((candidate) => candidate.slug !== page.slug);
     </section>
   )}
 
-  <section class="service-block service-block--tinted" aria-labelledby="contacto-servicio">
+  {guide && (
+    <section class={`service-block${tint(numGuide)}`} aria-labelledby="guia-relacionada">
+      <div class="content-wrapper service-block__grid">
+        <h2 id="guia-relacionada"><span class="service-block__num" aria-hidden="true">{numGuide}</span>Guía relacionada</h2>
+        <ul class="guide-cards guide-cards--single">
+          <li>
+            <a href={guideUrl(guide.slug)}>
+              <span class="guide-cards__title">{guide.h1}</span>
+              <span class="guide-cards__text">{guide.summary}</span>
+              <span class="guide-cards__more">Leer guía <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class={`service-block${tint(numContact)}`} aria-labelledby="contacto-servicio">
     <div class="content-wrapper service-block__grid">
       <h2 id="contacto-servicio">
-        <span class="service-block__num" aria-hidden="true">{page.faq.length > 0 ? '04' : '03'}</span>Contacto
+        <span class="service-block__num" aria-hidden="true">{numContact}</span>Contacto
       </h2>
       <div>
         <a class="button button--primary" href={whatsappLink} target="_blank" rel="noopener noreferrer">
@@ -100,10 +130,10 @@ const others = servicePages.filter((candidate) => candidate.slug !== page.slug);
     </div>
   </section>
 
-  <section class="service-block" aria-labelledby="otros-servicios">
+  <section class={`service-block${tint(numOthers)}`} aria-labelledby="otros-servicios">
     <div class="content-wrapper service-block__grid">
       <h2 id="otros-servicios">
-        <span class="service-block__num" aria-hidden="true">{page.faq.length > 0 ? '05' : '04'}</span>Otros servicios
+        <span class="service-block__num" aria-hidden="true">{numOthers}</span>Otros servicios
       </h2>
       <div>
         <nav aria-label="Otros servicios">

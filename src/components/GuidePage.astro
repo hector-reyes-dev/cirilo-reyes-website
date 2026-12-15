@@ -1,0 +1,117 @@
+---
+import SiteHeader from '@components/SiteHeader.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import { contact, hours, servicePages, services, whatsappLink, whatsappPhone } from '@constants/home';
+import { GUIDES_DATE, formatGuideDate, guideUrl, guides, guidesDisclaimer } from '@constants/guides';
+import type { Guide } from '@constants/guides';
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props as Props;
+const servicePage = servicePages.find((page) => page.slug === guide.serviceSlug);
+const service = servicePage ? services[servicePage.serviceIndex] : undefined;
+const others = guides.filter((candidate) => candidate.slug !== guide.slug);
+const telHref = `tel:${whatsappPhone.replace(/\s/g, '')}`;
+const pad = (n: number) => String(n).padStart(2, '0');
+const tinted = (index: number) => (index % 2 === 1 ? ' service-block--tinted' : '');
+---
+
+<SiteHeader base="/" active="/guias/" />
+<main id="contenido" class="service-page">
+  <div class="content-wrapper">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li aria-hidden="true" class="breadcrumbs__sep">›</li>
+        <li><a href="/guias/">Guías</a></li>
+        <li aria-hidden="true" class="breadcrumbs__sep">›</li>
+        <li aria-current="page">{guide.h1}</li>
+      </ol>
+    </nav>
+
+    <section class="service-page__intro" aria-labelledby="titulo-guia">
+      <h1 id="titulo-guia">{guide.h1}</h1>
+      <p class="guide-lead">{guide.lead}</p>
+      <p class="guide-meta">
+        Por C.P. y P. en D. Cirilo Reyes Cruz · Actualizada el <time datetime={GUIDES_DATE}>{formatGuideDate(GUIDES_DATE)}</time>
+      </p>
+    </section>
+  </div>
+
+  {guide.sections.map((section, index) => (
+    <section class={`service-block${tinted(index)}`} aria-labelledby={`seccion-${index + 1}`}>
+      <div class="content-wrapper service-block__grid">
+        <h2 id={`seccion-${index + 1}`}><span class="service-block__num" aria-hidden="true">{pad(index + 1)}</span>{section.heading}</h2>
+        <div class="guide-prose">
+          {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+          {section.steps && (
+            <ol class="guide-steps">
+              {section.steps.map((step) => <li>{step}</li>)}
+            </ol>
+          )}
+          {section.items && (
+            <ul class="service-list">
+              {section.items.map((item) => <li><span class="service-list__check" aria-hidden="true"></span>{item}</li>)}
+            </ul>
+          )}
+          {section.note && <p class="guide-note">{section.note}</p>}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class={`service-block${tinted(guide.sections.length)}`} aria-labelledby="contacto-guia">
+    <div class="content-wrapper service-block__grid">
+      <h2 id="contacto-guia">
+        <span class="service-block__num" aria-hidden="true">{pad(guide.sections.length + 1)}</span>Habla con el despacho
+      </h2>
+      <div class="guide-prose">
+        <p>Cuéntanos tu caso por WhatsApp. La primera consulta es sin costo y sin compromiso. Atendemos {hours.text}.</p>
+        <p>
+          <a class="button button--primary" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+            {contact.submitLabel}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </p>
+        <p>Teléfono / WhatsApp: <a class="guide-tel" href={telHref}>{whatsappPhone}</a></p>
+        <p class="guide-note">{guidesDisclaimer}</p>
+        <a class="back-link" href="/#nosotros">Cómo verificar nuestras credenciales <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class={`service-block${tinted(guide.sections.length + 1)}`} aria-labelledby="relacionado">
+    <div class="content-wrapper service-block__grid">
+      <h2 id="relacionado">
+        <span class="service-block__num" aria-hidden="true">{pad(guide.sections.length + 2)}</span>Sigue leyendo
+      </h2>
+      <div>
+        <nav aria-label="Servicio y guías relacionadas">
+          <ul class="other-services other-services--stack">
+            {servicePage && (
+              <li>
+                <a href={`/servicios/${servicePage.slug}/`}>
+                  <span class="other-services__icon" aria-hidden="true">{service?.icon}</span>
+                  <span class="other-services__title">Servicio: {service?.title}</span>
+                  <span class="other-services__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            )}
+            {others.map((other) => (
+              <li>
+                <a href={guideUrl(other.slug)}>
+                  <span class="other-services__icon" aria-hidden="true">📖</span>
+                  <span class="other-services__title">{other.h1}</span>
+                  <span class="other-services__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="back-link" href="/guias/"><span aria-hidden="true">←</span> Todas las guías</a>
+      </div>
+    </div>
+  </section>
+</main>
+<SiteFooter />

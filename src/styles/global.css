@@ -1541,6 +1541,236 @@ textarea {
   }
 }
 
+/* Guías, índice de guías y verificación de credenciales */
+.guide-lead {
+  font-weight: 500;
+}
+
+.service-page__intro p.guide-meta {
+  margin-block: -0.5rem 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.guide-prose > * + * {
+  margin-top: 1rem;
+}
+
+.guide-prose p {
+  max-width: 40rem;
+  color: var(--color-ink);
+  line-height: 1.7;
+}
+
+.guide-prose .back-link {
+  margin-top: 1rem;
+}
+
+.guide-tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block: calc((1.7em - 2.75rem) / 2);
+  color: var(--theme-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide-note {
+  border-left: 3px solid var(--theme-accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--theme-accent-soft);
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.guide-steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: guide-step;
+}
+
+.guide-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-block: 0.875rem;
+  color: var(--color-ink);
+  line-height: 1.6;
+  counter-increment: guide-step;
+}
+
+.guide-steps li:first-child {
+  padding-top: 0;
+}
+
+.guide-steps li::before {
+  content: counter(guide-step);
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 999px;
+  color: var(--theme-accent-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.other-services--stack {
+  grid-template-columns: 1fr;
+}
+
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-cards--single {
+  grid-template-columns: 1fr;
+}
+
+.guide-cards a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.625rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--theme-surface-raised);
+  padding: 1.5rem;
+  color: var(--color-ink);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.guide-cards a:hover {
+  border-color: var(--theme-border-strong);
+  background: var(--theme-accent-soft);
+}
+
+.guide-cards__tag {
+  color: var(--theme-accent-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.guide-cards__title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.guide-cards__text {
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+
+.guide-cards__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: auto;
+  color: var(--theme-accent-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.services-guides {
+  max-width: 40rem;
+  margin: 2.5rem auto 0;
+  color: var(--color-ink);
+  line-height: 1.7;
+  text-align: center;
+}
+
+.services-guides a,
+.site-footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--theme-accent-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__nav {
+  margin-top: 0.5rem;
+}
+
+.site-footer__nav a {
+  color: var(--theme-footer-heading);
+  font-size: 0.8125rem;
+}
+
+.verify-block {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--color-line);
+  padding-top: clamp(2rem, 5vw, 3rem);
+}
+
+.verify-block h3 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.2;
+}
+
+.verify-block > p {
+  max-width: 44rem;
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.verify-grid .value-card h4 {
+  margin: 0;
+  color: var(--color-ink-deep);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.verify-grid .value-card p {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.verify-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--theme-accent-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 860px) {
+  .guide-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .verify-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

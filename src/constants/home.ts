@@ -65,6 +65,7 @@ export const brand = {
 export const navLinks: NavLink[] = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Servicios', href: '#servicios' },
+  { label: 'Guías', href: '/guias/' },
   { label: 'Nosotros', href: '#nosotros' },
   { label: 'Contacto', href: '#contacto' }
 ];
@@ -285,6 +286,37 @@ export const about = {
     'Con formación en Contaduría Pública y Derecho, el C.P. y P. en D. Cirilo Reyes Cruz ofrece una visión integral que combina el rigor financiero, la auditoría y el análisis jurídico, brindando soluciones completas y efectivas.',
     'Atendemos a personas físicas, morales, emprendedores y empresas consolidadas, con trato personalizado y respuesta oportuna a cada necesidad.'
   ],
+  verification: {
+    title: 'Verifica nuestras credenciales',
+    intro:
+      'No tienes que confiar solo en lo que decimos aquí: cada credencial se puede contrastar directamente con la institución que la emite. Pídenos por WhatsApp los datos de la que quieras revisar y confírmalos tú mismo.',
+    items: [
+      {
+        name: 'IMCP Certificado',
+        how: 'Certificación profesional del Instituto Mexicano de Contadores Públicos. Confirma su vigencia con el propio Instituto.',
+        link: { label: 'Ir al IMCP', href: 'https://imcp.org.mx/' }
+      },
+      {
+        name: 'SAT / C.P. registrado',
+        how: 'Registro de Contador Público ante el SAT, necesario para dictaminar en materia fiscal. Confírmalo con el SAT.',
+        link: { label: 'Ir al SAT', href: 'https://www.sat.gob.mx/' }
+      },
+      {
+        name: 'IMSS Auditor Registrado',
+        how: 'Registro ante el IMSS como Contador Público para dictaminar el cumplimiento de cuotas obrero-patronales. Confírmalo con el IMSS.',
+        link: { label: 'Ir al IMSS', href: 'https://www.imss.gob.mx/' }
+      },
+      {
+        name: 'EDOMEX Impuesto sobre Nóminas',
+        how: 'Registro en materia del impuesto sobre nóminas del Estado de México. Confírmalo con la autoridad fiscal estatal.'
+      },
+      {
+        name: 'Cédula profesional ante la SEP',
+        how: 'Toda persona con título profesional tiene una cédula en el Registro Nacional de Profesionistas de la SEP, donde se consulta con nombre o número.',
+        link: { label: 'Ir al registro de cédulas de la SEP', href: 'https://cedulaprofesional.sep.gob.mx/' }
+      }
+    ]
+  },
   values: [
     {
       title: 'Integridad',

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import GuidePage from '@components/GuidePage.astro';
+import { guides } from '@constants/guides';
+import { guideJsonLd } from '@constants/seo';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+---
+
+<BaseLayout
+  title={guide.metaTitle}
+  description={guide.metaDescription}
+  image="/og-image.png"
+  imageAlt="C.P. y P. en D. Cirilo Reyes Cruz — Servicios contables, auditoría, fiscales y jurídicos"
+  jsonLd={guideJsonLd(guide)}
+>
+  <GuidePage guide={guide} />
+</BaseLayout>

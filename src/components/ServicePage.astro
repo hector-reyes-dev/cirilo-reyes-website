@@ -25,6 +25,8 @@ const numFaq = page.faq.length > 0 ? nextNum() : '';
 const numGuide = guide ? nextNum() : '';
 const numContact = nextNum();
 const numOthers = nextNum();
+// Tinte alterno por número de sección: pares con fondo, impares sin él.
+const tint = (num: string) => (Number(num) % 2 === 0 ? ' service-block--tinted' : '');
 ---
 
 <SiteHeader base="/" subpage />
@@ -49,7 +51,7 @@ const numOthers = nextNum();
     </section>
   </div>
 
-  <section class="service-block" aria-labelledby="que-incluye">
+  <section class={`service-block${tint(numIncludes)}`} aria-labelledby="que-incluye">
     <div class="content-wrapper service-block__grid">
       <h2 id="que-incluye"><span class="service-block__num" aria-hidden="true">{numIncludes}</span>Qué incluye</h2>
       <ul class="service-list">
@@ -58,7 +60,7 @@ const numOthers = nextNum();
     </div>
   </section>
 
-  <section class="service-block service-block--tinted" aria-labelledby="para-quien">
+  <section class={`service-block${tint(numAudience)}`} aria-labelledby="para-quien">
     <div class="content-wrapper service-block__grid">
       <h2 id="para-quien"><span class="service-block__num" aria-hidden="true">{numAudience}</span>Para quién</h2>
       <p class="service-audience">{audience}</p>
@@ -66,7 +68,7 @@ const numOthers = nextNum();
   </section>
 
   {page.faq.length > 0 && (
-    <section class="service-block" aria-labelledby="preguntas">
+    <section class={`service-block${tint(numFaq)}`} aria-labelledby="preguntas">
       <div class="content-wrapper service-block__grid">
         <h2 id="preguntas"><span class="service-block__num" aria-hidden="true">{numFaq}</span>Preguntas frecuentes</h2>
         <div class="faq">
@@ -85,7 +87,7 @@ const numOthers = nextNum();
   )}
 
   {guide && (
-    <section class="service-block" aria-labelledby="guia-relacionada">
+    <section class={`service-block${tint(numGuide)}`} aria-labelledby="guia-relacionada">
       <div class="content-wrapper service-block__grid">
         <h2 id="guia-relacionada"><span class="service-block__num" aria-hidden="true">{numGuide}</span>Guía relacionada</h2>
         <ul class="guide-cards guide-cards--single">
@@ -101,7 +103,7 @@ const numOthers = nextNum();
     </section>
   )}
 
-  <section class="service-block" aria-labelledby="contacto-servicio">
+  <section class={`service-block${tint(numContact)}`} aria-labelledby="contacto-servicio">
     <div class="content-wrapper service-block__grid">
       <h2 id="contacto-servicio">
         <span class="service-block__num" aria-hidden="true">{numContact}</span>Contacto
@@ -128,7 +130,7 @@ const numOthers = nextNum();
     </div>
   </section>
 
-  <section class="service-block" aria-labelledby="otros-servicios">
+  <section class={`service-block${tint(numOthers)}`} aria-labelledby="otros-servicios">
     <div class="content-wrapper service-block__grid">
       <h2 id="otros-servicios">
         <span class="service-block__num" aria-hidden="true">{numOthers}</span>Otros servicios

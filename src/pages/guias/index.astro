@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SiteHeader from '@components/SiteHeader.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import { contact, servicePages, services, whatsappLink } from '@constants/home';
+import { guideUrl, guides, guidesIndex } from '@constants/guides';
+import { guidesIndexJsonLd } from '@constants/seo';
+
+const serviceTitle = (slug: string) => {
+  const page = servicePages.find((candidate) => candidate.slug === slug);
+  return page ? services[page.serviceIndex]?.title : undefined;
+};
+---
+
+<BaseLayout
+  title={guidesIndex.metaTitle}
+  description={guidesIndex.metaDescription}
+  image="/og-image.png"
+  imageAlt="C.P. y P. en D. Cirilo Reyes Cruz — Servicios contables, auditoría, fiscales y jurídicos"
+  jsonLd={guidesIndexJsonLd()}
+>
+  <SiteHeader base="/" active="/guias/" />
+  <main id="contenido" class="service-page">
+    <div class="content-wrapper">
+      <nav class="breadcrumbs" aria-label="Migas de pan">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li aria-hidden="true" class="breadcrumbs__sep">›</li>
+          <li aria-current="page">Guías</li>
+        </ol>
+      </nav>
+
+      <section class="service-page__intro" aria-labelledby="titulo-guias">
+        <h1 id="titulo-guias">{guidesIndex.h1}</h1>
+        <p class="guide-lead">{guidesIndex.lead}</p>
+      </section>
+    </div>
+
+    <section class="service-block" aria-labelledby="lista-guias">
+      <div class="content-wrapper">
+        <h2 id="lista-guias" class="sr-only">Lista de guías</h2>
+        <ul class="guide-cards">
+          {guides.map((guide) => (
+            <li>
+              <a href={guideUrl(guide.slug)}>
+                <span class="guide-cards__tag">{serviceTitle(guide.serviceSlug)}</span>
+                <span class="guide-cards__title">{guide.h1}</span>
+                <span class="guide-cards__text">{guide.summary}</span>
+                <span class="guide-cards__more">Leer guía <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="service-block service-block--tinted" aria-labelledby="consulta-guias">
+      <div class="content-wrapper service-block__grid">
+        <h2 id="consulta-guias">¿Tienes un caso concreto?</h2>
+        <div class="guide-prose">
+          <p>Cuéntanos tu situación por WhatsApp. La primera consulta es sin costo y sin compromiso.</p>
+          <p>
+            <a class="button button--primary" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              {contact.submitLabel}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </p>
+          <a class="back-link" href="/"><span aria-hidden="true">←</span> Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

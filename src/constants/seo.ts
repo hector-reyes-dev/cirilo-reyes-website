@@ -1,8 +1,12 @@
 import { address, brand, contact, hours, pageSeo, services, whatsappPhone } from './home';
 import type { ServicePage } from './home';
+import { GUIDES_DATE, guides, guidesIndex, guideUrl } from './guides';
+import type { Guide } from './guides';
 
 const SITE = 'https://ciriloreyes.com/';
 const BUSINESS_ID = `${SITE}#negocio`;
+const PERSON_ID = `${SITE}#cirilo-reyes`;
+const OG_IMAGE = `${SITE}og-image.png`;
 const email = contact.items.find((item) => item.label === 'Correo electrónico')?.value;
 
 export const jsonLd = {
@@ -13,7 +17,7 @@ export const jsonLd = {
       '@id': BUSINESS_ID,
       name: brand.name,
       url: SITE,
-      image: `${SITE}og-image.png`,
+      image: OG_IMAGE,
       telephone: whatsappPhone,
       email,
       description: pageSeo.description,
@@ -44,7 +48,7 @@ export const jsonLd = {
     },
     {
       '@type': 'Person',
-      '@id': `${SITE}#cirilo-reyes`,
+      '@id': PERSON_ID,
       name: brand.shortName,
       jobTitle: 'Contador Público',
       description: 'Pasante en Derecho',
@@ -79,6 +83,74 @@ export function serviceJsonLd(page: ServicePage) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE },
           { '@type': 'ListItem', position: 2, name, item: url }
+        ]
+      }
+    ]
+  };
+}
+
+const absolute = (path: string) => new URL(path, SITE).href;
+
+export const guidePageUrl = (guide: Guide) => absolute(guideUrl(guide.slug));
+export const guidesIndexUrl = absolute(`${guidesIndex.slug}/`);
+
+export function guideJsonLd(guide: Guide) {
+  const url = guidePageUrl(guide);
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: guide.h1,
+        description: guide.metaDescription,
+        url,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        datePublished: GUIDES_DATE,
+        dateModified: GUIDES_DATE,
+        inLanguage: 'es-MX',
+        image: OG_IMAGE,
+        author: { '@type': 'Person', '@id': PERSON_ID, name: brand.shortName },
+        publisher: { '@type': 'AccountingService', '@id': BUSINESS_ID, name: brand.name }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE },
+          { '@type': 'ListItem', position: 2, name: 'Guías', item: guidesIndexUrl },
+          { '@type': 'ListItem', position: 3, name: guide.h1, item: url }
+        ]
+      }
+    ]
+  };
+}
+
+export function guidesIndexJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: guidesIndex.h1,
+        description: guidesIndex.metaDescription,
+        url: guidesIndexUrl,
+        inLanguage: 'es-MX',
+        publisher: { '@id': BUSINESS_ID },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: guides.map((guide, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: guide.h1,
+            url: guidePageUrl(guide)
+          }))
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE },
+          { '@type': 'ListItem', position: 2, name: 'Guías', item: guidesIndexUrl }
         ]
       }
     ]

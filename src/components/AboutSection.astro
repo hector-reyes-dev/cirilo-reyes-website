@@ -35,5 +35,23 @@ import { about, brand } from '@constants/home';
         </div>
       </div>
     </div>
+
+    <div class="verify-block">
+      <h3>{about.verification.title}</h3>
+      <p>{about.verification.intro}</p>
+      <div class="values-grid verify-grid">
+        {about.verification.items.map((item) => (
+          <article class="value-card">
+            <h4>{item.name}</h4>
+            <p>{item.how}</p>
+            {item.link && (
+              <a class="verify-link" href={item.link.href} target="_blank" rel="noopener noreferrer">
+                {item.link.label}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
